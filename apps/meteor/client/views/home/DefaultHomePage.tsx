@@ -6,10 +6,7 @@ import { useTranslation } from 'react-i18next';
 import AddUsersCard from './cards/AddUsersCard';
 import CreateChannelsCard from './cards/CreateChannelsCard';
 import CustomContentCard from './cards/CustomContentCard';
-import DesktopAppsCard from './cards/DesktopAppsCard';
-import DocumentationCard from './cards/DocumentationCard';
 import JoinRoomsCard from './cards/JoinRoomsCard';
-import MobileAppsCard from './cards/MobileAppsCard';
 import HomePageHeader from './HomePageHeader';
 import HomeCardCell from './layout/HomeCardCell';
 import HomeHeadings from './layout/HomeHeadings';
@@ -50,15 +47,6 @@ const DefaultHomePage = () => {
 					)}
 					<HomeCardCell>
 						<JoinRoomsCard />
-					</HomeCardCell>
-					<HomeCardCell>
-						<MobileAppsCard />
-					</HomeCardCell>
-					<HomeCardCell>
-						<DesktopAppsCard />
-					</HomeCardCell>
-					<HomeCardCell>
-						<DocumentationCard />
 					</HomeCardCell>
 					{(isAdmin || (isCustomContentVisible && !isCustomContentBodyEmpty)) && <CustomContentCard />}
 				</CardGroup>

@@ -1,4 +1,3 @@
-import colors from '@rocket.chat/fuselage-tokens/dist/colors.json' with { type: 'json' };
 import type { ReactNode } from 'react';
 
 import { useLayoutContext } from '../../contexts/LayoutContext.js';
@@ -13,8 +12,9 @@ export type BackgroundLayerProps = {
 const BackgroundLayer = ({ children }: BackgroundLayerProps) => {
 	const { background, backgroundDark = background } = useLayoutContext();
 	const darkMode = useDarkMode();
-	const backgroundColor = darkMode ? colors.n800 : colors.n200;
-	const color = darkMode ? colors.white : colors.n800;
+	/* The brand tokens are declared by the application; the fallbacks keep the layer usable on its own. */
+	const backgroundColor = darkMode ? 'var(--evoke-login-background-dark, #0b1712)' : 'var(--evoke-login-background-light, #eaf0ec)';
+	const color = darkMode ? '#ffffff' : 'var(--evoke-color-text, #171717)';
 	const backgroundImage = darkMode ? backgroundDark : background;
 
 	return (

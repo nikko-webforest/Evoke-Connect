@@ -5,6 +5,8 @@ import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
+import { evokeAppPalette } from '../evoke/palette';
+
 export type AppLayoutThemeWrapperProps = { children: ReactNode };
 
 const AppLayoutThemeWrapper = ({ children }: AppLayoutThemeWrapperProps) => {
@@ -23,11 +25,23 @@ const AppLayoutThemeWrapper = ({ children }: AppLayoutThemeWrapperProps) => {
 		};
 	}, []);
 
+	/* Marks the active theme on the root element so the Evoke stylesheets scope their tokens to it. */
+	useEffect(() => {
+		document.documentElement.dataset.evokeTheme = theme;
+
+		return () => {
+			delete document.documentElement.dataset.evokeTheme;
+		};
+	}, [theme]);
+
+	/* High contrast keeps its own accessible palette; the Evoke palette covers the light and dark themes. */
+	const palette = theme === 'light' || theme === 'dark' ? evokeAppPalette(theme) : undefined;
+
 	return (
 		<>
 			{/* Keeps mobile browsers' automatic dark mode from recoloring a theme that is already applied. */}
 			{createPortal(<meta name='color-scheme' content={theme === 'dark' ? 'dark' : 'only light'} />, document.head)}
-			<PaletteStyleTag theme={dark ? 'dark' : 'light'} tagId='app-layout-palette' />
+			<PaletteStyleTag theme={dark ? 'dark' : 'light'} palette={palette} tagId='app-layout-palette' />
 			{children}
 		</>
 	);

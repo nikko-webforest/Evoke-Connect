@@ -8,11 +8,11 @@ export type RegisterTemplateProps = {
 	children: ReactNode;
 } & AllHTMLAttributes<HTMLElement>;
 
-const RegisterTemplate = ({ children, ...props }: RegisterTemplateProps) => {
+const RegisterTemplate = ({ children, className, ...props }: RegisterTemplateProps) => {
 	const template = useSetting<'vertical-template' | 'horizontal-template'>('Layout_Login_Template', 'horizontal-template');
 
 	return (
-		<main {...props}>
+		<main className={['evoke-auth', className].filter(Boolean).join(' ')} {...props}>
 			{template === 'vertical-template' && <VerticalTemplate>{children}</VerticalTemplate>}
 			{template === 'horizontal-template' && <HorizontalTemplate>{children}</HorizontalTemplate>}
 		</main>

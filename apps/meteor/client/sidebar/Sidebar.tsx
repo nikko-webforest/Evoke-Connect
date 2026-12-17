@@ -4,6 +4,7 @@ import { useLayout, useUserPreference } from '@rocket.chat/ui-contexts';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import EvokeLogo from '../evoke/EvokeLogo';
 import DraftsPanel from './DraftsPanel';
 import SidebarFooter from './footer';
 import { useSidebarRailSection } from './hooks/useSidebarRailSection';
@@ -36,6 +37,9 @@ const Sidebar = () => {
 				.filter(Boolean)
 				.join(' ')}
 		>
+			<div className='evoke-sidebar-header'>
+				<EvokeLogo width={112} variant='dark' />
+			</div>
 			<BannerSection />
 			<FeaturePreview feature='sidebarRail' disabled={shouldToggle || isEmbedded}>
 				<FeaturePreviewOn>

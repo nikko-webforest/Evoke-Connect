@@ -43,7 +43,7 @@ const BackgroundImage = ({ backgroundColor }: { backgroundColor: string }) => {
 					/>
 					<path
 						d='M1211.56 -179.617C1386.57 75.0193 1319.19 425.259 1061.06 602.665'
-						stroke='#F2F3F5'
+						stroke='var(--evoke-color-background, #F5F7F6)'
 						strokeWidth='4.03643'
 						strokeLinecap='round'
 					/>
@@ -51,24 +51,24 @@ const BackgroundImage = ({ backgroundColor }: { backgroundColor: string }) => {
 			</g>
 			<defs>
 				<linearGradient id={`${id}paint0_linear`} x1='152.99' y1='196.516' x2='648.061' y2='390.349' gradientUnits='userSpaceOnUse'>
-					<stop stopColor='#1D74F5' />
-					<stop offset='1' stopColor='#1D74F5' stopOpacity='0' />
+					<stop stopColor='var(--evoke-color-secondary, #237A57)' />
+					<stop offset='1' stopColor='var(--evoke-color-secondary, #237A57)' stopOpacity='0' />
 				</linearGradient>
 				<linearGradient id={`${id}paint1_linear`} x1='744.978' y1='142.815' x2='968.123' y2='521.1' gradientUnits='userSpaceOnUse'>
-					<stop stopColor='#CBCED1' />
-					<stop offset='1' stopColor='#CBCED1' stopOpacity='0' />
+					<stop stopColor='var(--evoke-color-border, #D9E1DD)' />
+					<stop offset='1' stopColor='var(--evoke-color-border, #D9E1DD)' stopOpacity='0' />
 				</linearGradient>
 				<linearGradient id={`${id}paint2_linear`} x1='744.978' y1='142.815' x2='1043.34' y2='648.61' gradientUnits='userSpaceOnUse'>
-					<stop stopColor='#FFD031' />
-					<stop offset='1' stopColor='#FFD031' stopOpacity='0' />
+					<stop stopColor='var(--evoke-color-accent-hover, #1C6448)' />
+					<stop offset='1' stopColor='var(--evoke-color-accent-hover, #1C6448)' stopOpacity='0' />
 				</linearGradient>
 				<linearGradient id={`${id}paint3_linear`} x1='83.2972' y1='-285.232' x2='799.549' y2='928.988' gradientUnits='userSpaceOnUse'>
-					<stop stopColor='#CBCED1' />
-					<stop offset='1' stopColor='#CBCED1' stopOpacity='0' />
+					<stop stopColor='var(--evoke-color-border, #D9E1DD)' />
+					<stop offset='1' stopColor='var(--evoke-color-border, #D9E1DD)' stopOpacity='0' />
 				</linearGradient>
 				<linearGradient id={`${id}paint4_linear`} x1='702.396' y1='-585.527' x2='1356.1' y2='546.723' gradientUnits='userSpaceOnUse'>
-					<stop stopColor='#4EBE8C' />
-					<stop offset='1' stopColor='#4EBE8C' stopOpacity='0' />
+					<stop stopColor='var(--evoke-color-secondary, #237A57)' />
+					<stop offset='1' stopColor='var(--evoke-color-secondary, #237A57)' stopOpacity='0' />
 				</linearGradient>
 				<clipPath id={`${id}clip0`}>
 					<rect width='1440' height='896' fill='white' />

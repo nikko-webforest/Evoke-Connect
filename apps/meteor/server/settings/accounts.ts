@@ -743,7 +743,7 @@ export const createAccountSettings = () =>
 				i18nLabel: 'VideoConf_Mobile_Ringing',
 			});
 
-			const defaultUserPreferencesSidebarSectionsOrder = [
+			const sidebarSectionsOrderOptions = [
 				'Incoming_Calls',
 				'Incoming_Livechats',
 				'Open_Livechats',
@@ -757,10 +757,14 @@ export const createAccountSettings = () =>
 				'Conversations',
 			];
 
+			/* Evoke staff get conversations and saved messages first; live chat and discussion
+			 * sections stay available to admins through the setting, out of the default order. */
+			const defaultUserPreferencesSidebarSectionsOrder = ['Unread', 'Favorites', 'Channels', 'Direct_Messages', 'Teams'];
+
 			await this.add('Accounts_Default_User_Preferences_sidebarSectionsOrder', defaultUserPreferencesSidebarSectionsOrder, {
 				type: 'multiSelect',
 				public: true,
-				values: defaultUserPreferencesSidebarSectionsOrder.map((key) => ({ key, i18nLabel: key })),
+				values: sidebarSectionsOrderOptions.map((key) => ({ key, i18nLabel: key })),
 				i18nLabel: 'Sidebar_Sections_Order',
 				i18nDescription: 'Sidebar_Sections_Order_Description',
 			});

@@ -1,3 +1,4 @@
+import { EVOKE_BRAND } from '../../lib/evoke/brand';
 import { settingsRegistry } from '.';
 import { getRootUrl } from '../lib/rootUrl';
 
@@ -61,7 +62,7 @@ export const createGeneralSettings = async () => {
 			i18nDescription: 'Site_Url_Description',
 			public: true,
 		});
-		await this.add('Site_Name', 'Rocket.Chat', {
+		await this.add('Site_Name', EVOKE_BRAND.name, {
 			type: 'string',
 			public: true,
 			wizard: {

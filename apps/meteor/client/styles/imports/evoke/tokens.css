@@ -1,0 +1,62 @@
+/*
+ * Evoke Connect design tokens.
+ *
+ * The four brand colours are declared once, here; every other token derives from them and the
+ * components consume the tokens rather than the raw values. `apps/meteor/lib/evoke/brand.ts`
+ * carries the same values for code that cannot read CSS (metadata, palette, server settings).
+ *
+ * The theme is marked on the root element by `AppLayoutThemeWrapper`, so tokens can follow the
+ * user's light or dark choice instead of the operating system.
+ */
+:root {
+	/* Brand */
+	--evoke-color-primary: #102a21;
+	--evoke-color-secondary: #237a57;
+	--evoke-color-background: #f5f7f6;
+	--evoke-color-text: #171717;
+
+	/* Derived surfaces and text */
+	--evoke-color-surface: #ffffff;
+	--evoke-color-surface-muted: #eef2f0;
+	--evoke-color-border: #d9e1dd;
+	--evoke-color-text-muted: #52645c;
+	--evoke-color-accent-soft: #e3f0ea;
+	--evoke-color-on-accent: #ffffff;
+	--evoke-color-accent-hover: #1c6448;
+	--evoke-color-accent-press: #16503a;
+
+	/* Shape and motion */
+	--evoke-radius-sm: 6px;
+	--evoke-radius-md: 10px;
+	--evoke-radius-lg: 14px;
+	--evoke-focus-ring: 0 0 0 3px color-mix(in srgb, var(--evoke-color-secondary) 35%, transparent);
+
+	/* Login and loading surfaces */
+	--evoke-login-background-light: #eaf0ec;
+	--evoke-login-background-dark: #0b1712;
+
+	/* Legacy stylesheet variables the older screens still read. */
+	--primary-action-color: var(--evoke-color-secondary);
+	--content-background-color: var(--evoke-color-surface);
+	--primary-font-color: var(--evoke-color-text);
+	--secondary-font-color: var(--evoke-color-text-muted);
+	--component-color: var(--evoke-color-surface-muted);
+	--flex-nav-background: var(--evoke-color-surface-muted);
+	--page-loading-background-light: var(--evoke-color-background);
+	--page-loading-background-dark: #0b1712;
+	--loading-bounce-color-light: var(--evoke-color-secondary);
+	--loading-bounce-color-dark: #4fa87f;
+	--custom-scrollbar-color: color-mix(in srgb, var(--evoke-color-text) 22%, transparent);
+}
+
+html[data-evoke-theme='dark'] {
+	--evoke-color-background: #0b1712;
+	--evoke-color-surface: #12241d;
+	--evoke-color-surface-muted: #1b3229;
+	--evoke-color-border: #22403a;
+	--evoke-color-text: #e8efeb;
+	--evoke-color-text-muted: #a8bbb2;
+	--evoke-color-accent-soft: #17332a;
+	--evoke-color-accent-hover: #2c9068;
+	--evoke-color-accent-press: #1c6448;
+}

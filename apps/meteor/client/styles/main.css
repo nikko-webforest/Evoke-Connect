@@ -16,3 +16,7 @@
 /* Legacy theming */
 @import url('./imports/general/theme_old.css');
 @import url('./imports/fuselage.css');
+
+/* Evoke Connect brand tokens and component styling */
+@import url('./imports/evoke/tokens.css');
+@import url('./imports/evoke/components.css');

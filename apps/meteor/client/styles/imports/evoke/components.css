@@ -1,0 +1,44 @@
+/*
+ * Evoke Connect component styling.
+ *
+ * Only what the Fuselage palette cannot express lives here: the loading screen, the auth
+ * screens' card and the workspace header. Everything else reads the palette set in
+ * `client/evoke/palette.ts`.
+ */
+
+/* Loading screen: the wordmark above the progress dots, on the brand canvas. */
+.page-loading {
+	flex-direction: column;
+	gap: 20px;
+}
+
+.evoke-loading-logo {
+	width: 132px;
+	height: auto;
+	opacity: 0.9;
+}
+
+/* Auth screens (login, registration, password reset). */
+.evoke-auth {
+	& form {
+		border-radius: var(--evoke-radius-lg);
+	}
+
+	& button[type='submit'] {
+		border-radius: var(--evoke-radius-md);
+		font-weight: 600;
+		letter-spacing: 0.01em;
+	}
+}
+
+/* Workspace header: the wordmark sits above the conversation list in the sidebar. */
+.evoke-sidebar-header {
+	display: flex;
+	align-items: center;
+	padding: 16px 16px 12px;
+	border-bottom: 1px solid var(--rcx-color-stroke-extra-light);
+
+	& img {
+		opacity: 0.92;
+	}
+}
