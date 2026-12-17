@@ -224,4 +224,9 @@ class RoomCoordinatorClient extends RoomCoordinator {
 	}
 }
 
-export const roomCoordinator = new RoomCoordinatorClient();
+const hotUpdateScope = globalThis as typeof globalThis & { __roomCoordinator?: RoomCoordinatorClient };
+
+// Keeps the room types registered at startup available when a hot update re-evaluates this module.
+export const roomCoordinator = hotUpdateScope.__roomCoordinator ?? new RoomCoordinatorClient();
+
+hotUpdateScope.__roomCoordinator = roomCoordinator;
