@@ -1,0 +1,17 @@
+{
+  "previewPort": 3000,
+  "healthPath": "/api/info",
+  "startCommand": "docker compose -f docker-compose.base44.yml up -d --build",
+  "secrets": [
+    {
+      "name": "RC_DEV_ADMIN_USER",
+      "description": "Admin username of the development workspace, used only by scripts/dev/verify.mjs",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "RC_DEV_ADMIN_PASSWORD",
+      "description": "Password of that admin account, used only by scripts/dev/verify.mjs",
+      "requiredAtBoot": false
+    }
+  ]
+}

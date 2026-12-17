@@ -1,0 +1,91 @@
+# Development stack: runs Rocket.Chat from the working tree with hot reload.
+#
+# This is the development environment only. It is not a production deployment — production
+# runs the published image and its own compose file (see docs/dev-environment.md, "Development
+# and production settings").
+#
+#   scripts/dev/dev.sh up        start (builds the toolchain image when needed)
+#   scripts/dev/dev.sh health    check the app answers
+#   scripts/dev/dev.sh verify    functional checks (auth, channels, DMs, uploads, real time)
+#
+# Full description: docs/dev-environment.md
+name: app
+
+services:
+  mongo:
+    image: mongodb/mongodb-community-server:8.0-ubi8
+    # Rocket.Chat needs a replica set for transactions and change streams.
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    restart: on-failure
+    volumes:
+      # Named volume: the database survives container and stack restarts.
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval \"db.adminCommand('ping').ok\" | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # One-shot: initiates the replica set once the database answers, then exits.
+  mongo-init:
+    image: mongodb/mongodb-community-server:8.0-ubi8
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: "no"
+    volumes:
+      - "${BASE44_PROJECT_ROOT:-.}/docker/dev/mongo-init.sh:/scripts/mongo-init.sh:ro"
+    entrypoint: ["/bin/sh", "/scripts/mongo-init.sh"]
+
+  app:
+    build:
+      context: "${BASE44_PROJECT_ROOT:-.}/docker/dev"
+      dockerfile: Dockerfile
+    image: rocketchat-dev:local
+    working_dir: /app
+    restart: on-failure
+    stop_grace_period: 30s
+    depends_on:
+      mongo:
+        condition: service_healthy
+      mongo-init:
+        condition: service_completed_successfully
+    ports:
+      # The preview proxy serves whatever listens on host port 3000.
+      - "3000:3000"
+    volumes:
+      # Live source: edits in the working tree reload in the running app.
+      - "${BASE44_PROJECT_ROOT:-.}:/app"
+    environment:
+      # Vite (the page the preview opens) and the Meteor server it proxies to.
+      PORT: "3000"
+      METEOR_PORT: "3100"
+      # Links the server builds (emails, OAuth callbacks, Site_Url) point at the preview origin.
+      # Outside Base44 set RC_ROOT_URL=http://localhost:3000.
+      ROOT_URL: "${RC_ROOT_URL:-https://3000-${BASE44_PUBLIC_HOST_SUFFIX}}"
+      MONGO_URL: "mongodb://mongo:27017/rocketchat?replicaSet=rs0"
+      # The preview proxy forwards the sandbox hostname, which changes with the sandbox.
+      RC_DEV_ALLOWED_HOSTS: ".${BASE44_SANDBOX_HOST_DOMAIN:-localhost},localhost,127.0.0.1"
+      # The sandbox has ~8 GB of RAM; keep the build inside it.
+      NODE_OPTIONS: "--max-old-space-size=3072"
+      DO_NOT_TRACK: "1"
+      # The container runs as root, which Meteor refuses by default.
+      METEOR_ALLOW_SUPERUSER: "true"
+    command: ["/bin/sh", "/app/docker/dev/start-app.sh"]
+    healthcheck:
+      # Both halves of the dev server must answer: Vite (PORT) and the Meteor server (METEOR_PORT).
+      test:
+        - CMD-SHELL
+        - >-
+          node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+          &&
+          node -e "fetch('http://127.0.0.1:3100/livez').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      # The first start compiles the Meteor app and can take 10-15 minutes.
+      start_period: 900s
+
+volumes:
+  mongo-data:

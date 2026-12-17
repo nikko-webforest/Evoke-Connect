@@ -8,6 +8,9 @@ from source for the first time.
 reload.
 
 > Goal: clone → app running in under ~30 min (excluding download time).
+>
+> Running in Docker instead of installing the toolchain on your machine? See
+> [dev-environment.md](dev-environment.md).
 
 ---
 
